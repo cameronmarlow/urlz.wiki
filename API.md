@@ -65,7 +65,7 @@ curl \
   -G \
   -H "Content-type: application/json" \
   -H "Authentication-Token: $AUTH_TOKEN" \
-  -d "q={\"filters\":[{\"name\":\"url\",\"op\":\"eq\",\"val\":\"http://boingboing.net/2015/01/20/why-animals-eat-psychoactive-p.html\"}]}" \
+  -d 'q={"filters":[{"name":"url","op":"eq","val":"http://boingboing.net/2015/01/20/why-animals-eat-psychoactive-p.html"}]}' \
   http://$HOST/api/url
 ```
 
