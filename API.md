@@ -7,7 +7,10 @@ The package used, Flask-Restless handles translating the model into an API. Here
 ```shell
 HOST=urler.herokuapp.com
 curl -X POST -H "Content-type: application/json" http://$HOST/api/user \
--d '{"username": "meandmybadself", "name": "Jeffery", "email": "meandmybadself@gmail.com", "password": "yoyoyoyo"}'
+-d '{"username": "meandmybadself",
+     "name": "Jeffery",
+     "email": "meandmybadself@gmail.com",
+     "password": "yoyoyoyo"}'
 ```
 
 ## Authenticate
@@ -30,6 +33,14 @@ curl -X PATCH -H "Content-type: application/json" http://$HOST/api/user/meandmyb
 ```
 
 ## Search for a URL
-```json
-{"filters":[{"name": "url", "op": "eq", "val": "http://io9.com/read-roald-dahls-heart-rending-endorsement-of-measles-v-1682995322"}]}
+```shell
+curl -X GET http://$HOST/api/url?q=
+{"filters":
+  [
+    {"name": "url",
+     "op": "eq",
+     "val": "http://io9.com/read-roald-dahls-heart-rending-endorsement-of-measles-v-1682995322"
+    }
+  ]
+}
 ```
