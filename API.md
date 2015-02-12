@@ -27,3 +27,7 @@ curl -H "Content-type: application/json" http://$HOST/api/user/meandmybadself
 ```shell
 curl -X PATCH -H "Content-type: application/json" http://$HOST/api/user/meandmybadself \
 -d '{"tags": {"add": {"name": "stuff", "type": "user", "description": "Love this stuff"}}}'
+
+## Search for a URL
+```json
+{"filters":[{"name": "url", "op": "eq", "val": "http://io9.com/read-roald-dahls-heart-rending-endorsement-of-measles-v-1682995322"}]}
