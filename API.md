@@ -34,13 +34,5 @@ curl -X PATCH -H "Content-type: application/json" http://$HOST/api/user/meandmyb
 
 ## Search for a URL
 ```shell
-curl -X GET http://$HOST/api/url?q=
-{"filters":
-  [
-    {"name": "url",
-     "op": "eq",
-     "val": "http://io9.com/read-roald-dahls-heart-rending-endorsement-of-measles-v-1682995322"
-    }
-  ]
-}
+curl -X GET http://$HOST/api/url?q={"filters":[{"name":"url","op": "eq","val": "http://io9.com/read-roald-dahls-heart-rending-endorsement-of-measles-v-1682995322"}]}
 ```
