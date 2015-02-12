@@ -6,11 +6,11 @@ The package used, Flask-Restless handles translating the model into an API. Here
 
 ```shell
 HOST=urler.herokuapp.com
-curl -X POST -H "Content-type: application/json" http://$HOST/api/user \
--d '{"username": "meandmybadself",
-     "name": "Jeffery",
-     "email": "meandmybadself@gmail.com",
-     "password": "yoyoyoyo"}'
+curl \
+  -X POST \
+  -H "Content-type: application/json" \
+  -d '{"username": "meandmybadself","name": "Jeffery","email": "meandmybadself@gmail.com","password": "yoyoyoyo"}' \
+  http://$HOST/api/user
 ```
 
 ## Authenticate
@@ -21,7 +21,7 @@ After you get the auth token, you'll need to send it up as the header _Authentic
 curl \
   -X POST \
   -H "Content-type: application/json" \
-  -d '{"username": "meandmybadself", "password":"yoyoyoyo"}' \
+  -d '{"username":"meandmybadself","password":"yoyoyoyo"}' \
   http://$HOST/api/login
 
 AUTH_TOKEN={response}
