@@ -10,7 +10,7 @@ curl \
   -X POST \
   -H "Content-type: application/json" \
   -d '{"username": "meandmybadself","name": "Jeffery","email": "meandmybadself@gmail.com","password": "yoyoyoyo"}' \
-  http://$HOST/api/user
+  https://$HOST/api/user
 ```
 
 ## Authenticate
@@ -22,7 +22,7 @@ curl \
   -X POST \
   -H "Content-type: application/json" \
   -d '{"username":"meandmybadself","password":"yoyoyoyo"}' \
-  http://$HOST/api/login
+  https://$HOST/api/login
 
 AUTH_TOKEN={response}
 ```
@@ -33,7 +33,7 @@ AUTH_TOKEN={response}
 curl \
   -H "Content-type: application/json" \
   -H "Authentication-Token: $AUTH_TOKEN" \
-  http://$HOST/api/user/meandmybadself
+  https://$HOST/api/user/meandmybadself
 ```
 
 ## Add a tag to a user
@@ -44,7 +44,7 @@ curl \
   -H "Content-type: application/json" \
   -H "Authentication-Token: $AUTH_TOKEN" \
   -d '{"tags": {"add": {"name": "stuff", "type": "user", "description": "Love this stuff"}}}' \
-  http://$HOST/api/user/meandmybadself
+  https://$HOST/api/user/meandmybadself
 ```
 
 ## Add a URL
@@ -56,7 +56,7 @@ curl \
   -H "Content-type: application/json" \
   -H "Authentication-Token: $AUTH_TOKEN" \
   -d '{"url": "http://boingboing.net/2015/01/20/why-animals-eat-psychoactive-p.html"}' \
-  http://$HOST/api/url
+  https://$HOST/api/url
 ```
 
 ## Search for a URL
@@ -66,7 +66,7 @@ curl \
   -H "Content-type: application/json" \
   -H "Authentication-Token: $AUTH_TOKEN" \
   -d 'q={"filters":[{"name":"url","op":"eq","val":"http://boingboing.net/2015/01/20/why-animals-eat-psychoactive-p.html"}]}' \
-  http://$HOST/api/url
+  https://$HOST/api/url
 ```
 
 ## Add a Post
@@ -75,10 +75,6 @@ curl \
   -X POST \
   -H "Content-type: application/json" \
   -H "Authentication-Token: $AUTH_TOKEN" \
-  -d '{
-    "canonical_url": "dbd82a53-556b-4f12-a8b3-2ba25ddaed8f",
-    "note": "So much style",
-    "tags": [{"id": "943f5608-f23d-4c79-9359-8b28872247ca"}]
-    }' \
-  http://$HOST/api/post
+  -d '{"canonical_url": "dbd82a53-556b-4f12-a8b3-2ba25ddaed8f","note": "So much style","tags": [{"id": "943f5608-f23d-4c79-9359-8b28872247ca"}]}' \
+  https://$HOST/api/post
 ```
